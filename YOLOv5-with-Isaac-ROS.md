@@ -125,7 +125,8 @@ Other option is to used Docker. This one is pretty straight forward
 
 ```bash
 docker pull stereolabs/zed:3.8-runtime-cuda11.7-ubuntu20.04
-docker run --gpus all -it --privileged stereolabs/zed:3.8-runtime-cuda11.7-ubuntu20.04
+xhost +si:localuser:root
+docker run --gpus all -it --privileged -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix stereolabs/zed:3.8-runtime-cuda11.7-ubuntu20.04
 ```
 
 The **`--gpus all`** command adds all available GPUs to the container, and **`--privileged`**
